@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>STUM Hotline Report Dashboard</title>
+<style>
+:root{color-scheme:light dark;
+--bg:#eaf1f8;--surface:#fff;--text:#0a2a4a;--dim:#54708c;--border:#cfdfef;--accent:#0b4f9e;--track:#dce8f4;--on-accent:#fff;
+--c1:#0b4f9e;--c2:#d97a16;--c3:#12907a;--c4:#8e4a7a;--c5:#2e8bc0;--c6:#3a7d44;--c7:#c05a3c;--c8:#5b5ea6;--c9:#a67c00;--c10:#9c3d5a;--c11:#4f7c7a;--c12:#7a5a3a;--rem:#93a9bd}
+@media(prefers-color-scheme:dark){:root{--bg:#081a2e;--surface:#0e2742;--text:#eaf2fa;--dim:#9db8d2;--border:#1e3f61;--accent:#4f9be0;--track:#17334f;--on-accent:#06182c;
+--c1:#4f9be0;--c2:#f0a24a;--c3:#35b8a6;--c4:#c982b5;--c5:#7cc0e8;--c6:#5cb877;--c7:#e07a5f;--c8:#9a9ee0;--c9:#d4b84a;--c10:#e07a9a;--c11:#6fb3ad;--c12:#c09a6b;--rem:#5d748c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Pyidaungsu,"Noto Sans Myanmar","Myanmar Text",system-ui,sans-serif;font-variant-numeric:tabular-nums;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,select{min-height:2.25rem;font:inherit;cursor:pointer}
+main{max-width:64rem;margin:0 auto;padding:.75rem .75rem 1.5rem;display:flex;flex-direction:column;gap:.75rem}
+@media(min-width:640px){main{padding:.75rem 1.25rem 1.5rem}}
+.card{background:var(--surface);border-radius:1rem;padding:1rem;box-shadow:0 1px 3px rgba(8,42,74,.08)}
+@media(min-width:640px){.card{padding:1.25rem}}
+header.hero{border-radius:1rem;padding:1rem;color:#fff;background:linear-gradient(135deg,#0b4f9e,#083a78)}
+@media(min-width:640px){header.hero{padding:1.25rem}}
+.hero .org{font-size:.75rem;font-weight:600;letter-spacing:.04em;opacity:.85;margin:0}
+.hero .org-my{font-size:.8125rem;font-weight:600;line-height:1.5rem;opacity:.92;margin:.125rem 0 0}
+.hero h1{font-size:1.25rem;font-weight:800;line-height:2.25rem;margin:.25rem 0 0}
+@media(min-width:640px){.hero h1{font-size:1.5rem}}
+.hero .sub{font-size:.875rem;color:#fff;opacity:.92;line-height:1.5rem;margin:0}
+.hero .note{font-size:.75rem;color:#dcebfb;opacity:.9;line-height:1.4rem;margin:.35rem 0 0}
+h2{font-size:1rem;font-weight:700;line-height:1.75rem;margin:0}
+.sub{font-size:.75rem;color:var(--dim);line-height:1.4rem;margin:.1rem 0 .6rem}
+.chiprow{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.35rem 0}
+.chiprow .flabel{font-size:.8125rem;font-weight:700;min-width:7.5rem}
+.chip{border:1.5px solid var(--accent);background:transparent;color:var(--accent);border-radius:999px;padding:.3rem .8rem;font-size:.8125rem;font-weight:600;line-height:1.4rem}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.chip .n{opacity:.75;font-weight:500}
+.morebtn{border:none;background:none;color:var(--accent);font-weight:700;font-size:.875rem;padding:.4rem .2rem}
+.selgrid{display:grid;grid-template-columns:1fr;gap:.6rem;margin-top:.4rem}
+@media(min-width:640px){.selgrid{grid-template-columns:repeat(3,1fr)}}
+.selgrid label{font-size:.75rem;font-weight:700;color:var(--dim);display:flex;flex-direction:column;gap:.25rem}
+select{width:100%;border:1.5px solid var(--border);border-radius:.6rem;background:var(--surface);color:var(--text);padding:.45rem .6rem;font-size:.875rem}
+.activebar{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin-top:.7rem;font-size:.8125rem}
+.activebar .tag{background:var(--track);border-radius:999px;padding:.2rem .65rem;font-weight:600}
+.clearbtn{border:1.5px solid var(--c7);color:var(--c7);background:none;border-radius:999px;padding:.25rem .8rem;font-weight:700;font-size:.8125rem}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem}
+@media(min-width:640px){.tiles{grid-template-columns:repeat(4,1fr)}}
+.tile{background:var(--surface);border-radius:1rem;padding:1rem;box-shadow:0 1px 3px rgba(8,42,74,.08)}
+.tile .tlabel{font-size:.75rem;font-weight:700;color:var(--dim);line-height:1.4rem}
+.tile .tval{font-size:1.75rem;font-weight:800;line-height:2.4rem}
+.tile .tsub{font-size:.75rem;color:var(--dim);line-height:1.4rem}
+.grid2{display:grid;grid-template-columns:1fr;gap:.75rem}
+@media(min-width:760px){.grid2{grid-template-columns:1fr 1fr}}
+.barrow{display:grid;grid-template-columns:minmax(6.5rem,38%) 1fr auto;gap:.55rem;align-items:center;padding:.22rem 0;font-size:.8125rem}
+.barrow .blabel{line-height:1.35rem;overflow-wrap:anywhere}
+.barrow .bval{font-weight:700;white-space:nowrap}
+.barrow .bval .pct{color:var(--dim);font-weight:500}
+.track{background:var(--track);border-radius:999px;height:.85rem;overflow:hidden}
+.fill{height:100%;border-radius:999px;min-width:2px}
+.expandbtn{border:none;background:none;color:var(--accent);font-weight:700;font-size:.8125rem;padding:.45rem .1rem}
+.months{display:flex;align-items:flex-end;gap:.35rem;height:9rem;padding-top:1.2rem}
+.mcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:.3rem;height:100%;justify-content:flex-end}
+.mcol .mval{font-size:.75rem;font-weight:700}
+.mcol .mbar{width:100%;max-width:2.2rem;border-radius:.45rem .45rem 0 0;min-height:2px}
+.mcol .mlab{font-size:.6875rem;color:var(--dim);font-weight:600}
+.stack{display:flex;height:1.6rem;border-radius:.6rem;overflow:hidden;margin:.4rem 0}
+.stack div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:.75rem;font-weight:700;min-width:0;overflow:hidden;white-space:nowrap}
+.legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.8125rem}
+.legend .dot{display:inline-block;width:.7rem;height:.7rem;border-radius:.2rem;margin-right:.35rem}
+.qrgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem;margin-top:.5rem}
+@media(min-width:640px){.qrgrid{grid-template-columns:repeat(3,1fr)}}
+.qrcell{background:var(--track);border-radius:.8rem;padding:.7rem .9rem}
+.qrcell .ql{font-size:.75rem;font-weight:700;color:var(--dim)}
+.qrcell .qv{font-size:1.35rem;font-weight:800;line-height:2rem}
+.foot{font-size:.75rem;color:var(--dim);line-height:1.55rem}
+.foot p{margin:.15rem 0}
+.empty{text-align:center;padding:2rem 1rem;color:var(--dim)}
+.empty .big{font-size:1.05rem;font-weight:700;color:var(--text);line-height:1.9rem}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+<p class="org">SOLIDARITY TRADE UNIONS OF MYANMAR</p>
+<p class="org-my">သွေးစည်းညီညွတ်သောသမဂ္ဂများအဖွဲ့ချုပ်-မြန်မာ</p>
+<h1>Hotline အစီရင်ခံစာ Dashboard</h1>
+<p class="sub">2026 ဇန်နဝါရီ – နိုဝင်ဘာ · ဆက်သွယ်မှု <span id="heroTotal">86</span> ခု</p>
+<p class="note">2026-12-20 အထိ data · သီဟ ပြောမှသာ refresh လုပ်မည်</p>
+</header>
+
+<section class="card" aria-label="Filter">
+<h2>စစ်ထုတ်ရန် (Filters)</h2>
+<div class="chiprow" id="catChips"><span class="flabel">အမျိုးအစား</span></div>
+<div class="chiprow" id="urgChips"><span class="flabel">အရေးပေါ်အဆင့်</span></div>
+<button class="morebtn" id="moreBtn" aria-expanded="false">နောက်ထပ် filter များ ▾</button>
+<div class="selgrid" id="selGrid" hidden></div>
+<div class="activebar" id="activeBar" hidden></div>
+</section>
+
+<section class="tiles" id="tiles"></section>
+
+<div class="card empty" id="emptyCard" hidden>
+<p class="big">ရွေးထားသော filter နှင့် ကိုက်ညီသည့် record မရှိပါ</p>
+<p>Filter တစ်ခုခု လျှော့ပြီး ပြန်စမ်းကြည့်ပါ။</p>
+</div>
+
+<div id="charts">
+<section class="card">
+<h2>လအလိုက် ဆက်သွယ်မှု (By Month)</h2>
+<p class="sub">2026 ဇန်နဝါရီ – နိုဝင်ဘာ</p>
+<div class="months" id="monthChart"></div>
+</section>
+<div class="grid2" id="chartGrid" style="margin-top:.75rem"></div>
+</div>
+
+<section class="card">
+<h2>QR Form စောင့်ကြည့်မှု (QR Monitoring)</h2>
+<div class="qrgrid" id="qrGrid"></div>
+<p class="sub" style="margin:.7rem 0 0">QR intake မချိတ်ဆက်ရသေးပါ — form ပိုင်ရှင်၏ ခွင့်ပြုချက် စောင့်ဆိုင်းနေပါသည်။</p>
+</section>
+
+<section class="card foot">
+<p>• စုစုပေါင်း အရေအတွက်များသာ ပြထားပါသည် — အမည်၊ ဖုန်းနံပါတ် စသည့် ကိုယ်ရေးအချက်အလက် မပါပါ။</p>
+<p>• 2026-12-20 snapshot ဖြစ်ပြီး သီဟ ပြောမှသာ refresh လုပ်ပါမည်။</p>
+<p>• Brand အရေအတွက်သည် record အရေအတွက်ထက် များနိုင်ပါသည် — record တစ်ခုတွင် brand အများအပြား ပါနိုင်ပါသည်။</p>
+</section>
+</main>
+
+<script>
+var RECORDS = [{"month":"1","project":"STUM","channel":"Facebook Messenger","operator":"Office","gender":"Female","ageGroup":"25-34","clientTownship":"Other","businessTownship":"Other","category":"Emergency","urgency":"High","status":"Resolved","final":"Case Closed Successfully","brands":["KiaBi","TAOLLKIDS","Jacket"]},{"month":"1","project":"STUM","channel":"Walk-in","operator":"Office","gender":"Male","ageGroup":"20-24","clientTownship":"Hlaingtharya (East)","businessTownship":"Hlaingtharya (East)","category":"Emergency","urgency":"High","status":"Resolved","final":"Case Closed Successfully","brands":["Sin Say","Reserved"]},{"month":"1","project":"STUM","channel":"Walk-in","operator":"Office","gender":"Female","ageGroup":"20-24","clientTownship":"Shwepyithar","businessTownship":"Shwepyithar","category":"Emergency","urgency":"Medium","status":"Resolved","final":"Case Closed Successfully","brands":[]},{"month":"2","project":"STUM","channel":"Facebook Messenger","operator":"Office","gender":"Female","ageGroup":"25-34","clientTownship":"Htantabin","businessTownship":"Htantabin","category":"Complaint","urgency":"Medium","status":"Resolved","final":"Case Closed Successfully","brands":["Wilson","Solinco","Roland-Garros"]},{"month":"2","project":"STUM","channel":"Facebook Messenger","operator":"Office","gender":"Female","ageGroup":"20-24","clientTownship":"Hlaingtharya (East)","businessTownship":"Hlaingtharya (East)","category":"Emergency","urgency":"High","status":"Resolved","final":"Case Closed Successfully","brands":["Hopp-Scot","Jichodo"]},{"month":"2","project":"STUM","channel":"Walk-in","operator":"Office","gender":"Female","ageGroup":"35-49","clientTownship":"Mingaladon","businessTownship":"Mingaladon","category":"Complaint","urgency":"Medium","status":"Resolved","final":"Case Closed Successfully","brands":["Zero Sttage"]},{"month":"2","project":"STUM","channel":"Facebook Messenger","operator":"Office","gender":"Female","ageGroup":"25-34","clientTownship":"Hlaingtharya (East)","businessTownship":"Hlaingtharya (East)","category":"Emergency","urgency":"Medium","status":"Resolved","final":"Case Closed Successfully","brands":["Hopp-Scot","Jichodo"]},{"month":"2","project":"STUM","channel":"Phone Call","operator":"Office","gender":"Female","ageGroup":"25-34","clientTownship":"Insein","businessTownship":"Insein","category":"Complaint","urgency":"Medium","status":"Resolved","final":"Case Closed Successfully","brands":["LC Waikiki","Mavi","X Shetter"]},{"month":"2","project":"STUM","channel":"Walk-in","operator":"Office","gender":"Female","ageGroup":"25-34","clientTownship":"Shwepyithar","businessTownship":"Shwepyithar","category":"Legal Advice","urgency":"Medium","status":"Resolved","final":"Case Closed Successfully","brands":["EVERLAST","Slazenger"]},{"month":"2","project":"STUM","channel":"Walk-in","operator":"Office","gender":"Female","ageGroup":"35-49","clientTownship":"Shwepyithar","businessTownship":"Shwepyithar","category":"Legal Advice","urgency":"High","status":"Resolved","final":"Case Closed Successfully","brands":["OSCAR JONES"]},{"month":"3","project":"STUM","channel":"Facebook Messenger","operator":"Office","gender":"Female","ageGroup":"20-24","clientTownship":"Shwepyithar","businessTownship":"Shwepyithar","category":"Complaint","urgency":"Medium","status":"Resolved","final":"Case Closed Successfully","brands":["LC Waikiki","X&IDE"]},{"month":"3","project":"STUM","channel":"Walk-in","operator":"Office","gender":"Male","ageGroup":"25-34","clientTownship":"Shwepyithar","businessTownship":"Shwepyithar","category":"Legal Advice","urgency":"Medium","status":"Resolved","final":"Case Closed Successfully","brands":["Middri","Ahoz"]},{"month":"3","project":"STUM","channel":"Walk-in","operator":"Office","gender":"Male","ageGroup":"25-34","clientTownship":"Shwepyithar","businessTownship":"Shwepyithar","category":"Complaint","urgency":"Medium","status":"Resolved","final":"Case Closed Successfully","brands":["Sin Say","SNSY OUT WERE","SINSAY MENS"]},{"month":"3","project":"STUM","channel":"Facebook Messenger","operator":"Office","gender":"Female","ageGroup":"25-34","clientTownship":"Shwepyithar","businessTownship":"Shwepyithar","category":"Emergency","urgency":"High","status":"Resolved","final":"Case Closed Successfully","brands":["Knox Village","Rafinat"]},{"month":"3","project":"STUM","channel":"Walk-in","operator":"Office","gender":"Female","ageGroup":"25-34","clientTownship":"Sanchaung","businessTownship":"Shwepyithar","category":"Legal Advice","urgency":"Medium","status":"Resolved","final":"Case Closed Successfully","brands":[]},{"month":"4","project":"STUM","channel":"Walk-in","operator":"Office","gender":"Male","ageGroup":"25-34","clientTownship":"Shwepyithar","businessTownship":"Shwepyithar","category":"Complaint","urgency":"High","status":"Resolved","final":"Case Closed Successfully","brands":["Defacto"]},{"month":"4","project":"STUM","channel":"Walk-in","operator":"Office","gender":"Male","ageGroup":"25-34","clientTownship":"Shwepyithar","businessTownship":"Shwepyithar","category":"Complaint","urgency":"High","status":"Resolved","final":"Case Closed Successfully","brands":[]},{"month":"4","project":"STUM","channel":"Walk-in","operator":"Office","gender":"Female","ageGroup":"25-34","clientTownship":"Shwepyithar","businessTownship":"Shwepyithar","category":"Complaint","urgency":"Medium","status":"Resolved","final":"Case Closed Successfully","brands":["OSCAR JONES"]},{"month":"4","project":"STUM","channel":"Walk-in","operator":"Office","gender":"Female","ageGroup":"35-49","clientTownship":"Insein","businessTownship":"Insein","category":"Legal Advice","urgency":"Medium","status":"Resolved","final":"Case Closed Successfully","brands":["TOPVALU","TIGORA","TERRANOVA","MACRON"]},{"month":"4","project":"STUM","channel":"Walk-in","operator":"Office","gender":"Female","ageGroup":"25-34","clientTownship":"Kamaryut","businessTownship":"Kamaryut","category":"Legal Advice","urgency":"Medium","status":"Resolved","final":"Case Closed Successfully","brands":[]},{"month":"4","project":"STUM","channel":"Walk-in","operator":"Office","gender":"Male","ageGroup":"20-24","clientTownship":"Shwepyithar","businessTownship":"Shwepyithar","category":"Legal Advice","urgency":"Medium","status":"Resolved","final":"Case Closed Successfully","brands":["earth"]},{"month":"4","project":"STUM","channel":"Facebook Messenger","operator":"Office","gender":"Male","ageGroup":"15-19","clientTownship":"Hlegu","businessTownship":"Hlegu","category":"Emergency","urgency":"Medium","status":"Resolved","final":"Case Closed Successfully","brands":[]},{"month":"5","project":"STUM","channel":"Facebook Messenger","operator":"Office","gender":"Male","ageGroup":"25-34","clientTownship":"Hlegu","businessTownship":"Hlegu","category":"Emergency","urgency":"Medium","status":"Resolved","final":"Case Closed Successfully","brands":[]},{"month":"5","project":"STUM","channel":"Facebook Messenger","operator":"Office","gender":"Female","ageGroup":"20-24","clientTownship":"Hmawbi","businessTownship":"Hmawbi","category":"Emergency","urgency":"High","status":"Resolved","final":"Case Closed Successfully","brands":[]},{"month":"5","project":"STUM","channel":"Facebook Messenger","operator":"Office","gender":"Female","ageGroup":"25-34","clientTownship":"Shwepyithar","businessTownship":"Shwepyithar","category":"Emergency","urgency":"High","status":"Resolved","final":"Case Closed Successfully","brands":["DUNLOP"]},{"month":"5","project":"STUM","channel":"Facebook Messenger","operator":"Office","gender":"Female","ageGroup":"25-34","clientTownship":"Shwepyithar","businessTownship":"Shwepyithar","category":"Emergency","urgency":"High","status":"Resolved","final":"Case Closed Successfully","brands":["Waxjean"]},{"month":"5","project":"STUM","channel":"Walk-in","operator":"Office","gender":"Male","ageGroup":"35-49","clientTownship":"Shwepyithar","businessTownship":"Shwepyithar","category":"Legal Advice","urgency":"Medium","status":"Resolved","final":"Case Closed Successfully","brands":["H&M"]},{"month":"5","project":"STUM","channel":"Phone Call","operator":"Office","gender":"Male","ageGroup":"25-34","clientTownship":"Insein","businessTownship":"Insein","category":"Complaint","urgency":"High","status":"Resolved","final":"Case Closed Successfully","brands":["LC Waikiki","Mavi","X Shetter"]},{"month":"5","project":"STUM","channel":"Walk-in","operator":"Office","gender":"Female","ageGroup":"35-49","clientTownship":"Shwepyithar","businessTownship":"Shwepyithar","category":"Emergency","urgency":"Medium","status":"Resolved","final":"Case Closed Successfully","brands":[]},{"month":"5","project":"STUM","channel":"Phone Call","operator":"Office","gender":"Female","ageGroup":"25-34","clientTownship":"Hlaingtharya (East)","businessTownship":"Hlaingtharya (East)","category":"Emergency","urgency":"Medium","status":"Resolved","final":"Case Closed Successfully","brands":["EveryDay Active"]},{"month":"5","project":"STUM","channel":"Phone Call","operator":"Office","gender":"Female","ageGroup":"25-34","clientTownship":"Shwepyithar","businessTownship":"Shwepyithar","category":"Emergency","urgency":"High","status":"Resolved","final":"Case Closed Successfully","brands":["Everme"]},{"month":"5","project":"STUM","channel":"Phone Call","operator":"Office","gender":"Female","ageGroup":"25-34","clientTownship":"Shwepyithar","businessTownship":"Shwepyithar","category":"Emergency","urgency":"High","status":"Resolved","final":"Case Closed Successfully","brands":["Sanyan Outdoor Co.","Ltd"]},{"month":"6","project":"STUM","channel":"Phone Call","operator":"Office","gender":"Female","ageGroup":"25-34","clientTownship":"Shwepyithar","businessTownship":"Shwepyithar","category":"Emergency","urgency":"Medium","status":"Resolved","final":"Case Closed Successfully","brands":["earth"]},{"month":"6","project":"STUM","channel":"Facebook Messenger","operator":"Office","gender":"Male","ageGroup":"35-49","clientTownship":"Other","businessTownship":"Other","category":"Emergency","urgency":"Medium","status":"Resolved","final":"Case Closed Successfully","brands":["Camelactive"]},{"month":"6","project":"STUM","channel":"Facebook Messenger","operator":"Office","gender":"Female","ageGroup":"25-34","clientTownship":"Other","businessTownship":"Other","category":"Emergency","urgency":"High","status":"Resolved","final":"Case Closed Successfully","brands":[]},{"month":"6","project":"STUM","channel":"Phone Call","operator":"Office","gender":"Female","ageGroup":"20-24","clientTownship":"Shwepyithar","businessTownship":"Shwepyithar","category":"Emergency","urgency":"High","status":"Resolved","final":"Case Closed Successfully","brands":["Reserved"]},{"month":"6","project":"STUM","channel":"Facebook Messenger","operator":"Office","gender":"Male","ageGroup":"25-34","clientTownship":"Hmawbi","businessTownship":"Hmawbi","category":"Emergency","urgency":"High","status":"Resolved","final":"Case Closed Successfully","brands":["Meino","tech","Canada"]},{"month":"6","project":"STUM","channel":"Phone Call","operator":"Office","gender":"Female","ageGroup":"20-24","clientTownship":"Shwepyithar","businessTownship":"Shwepyithar","category":"Emergency","urgency":"Medium","status":"Resolved","final":"Case Closed Successfully","brands":["Lavieen Rose"]},{"month":"6","project":"STUM","channel":"Facebook Messenger","operator":"Office","gender":"Female","ageGroup":"20-24","clientTownship":"Shwepyithar","businessTownship":"Shwepyithar","category":"Emergency","urgency":"Medium","status":"Resolved","final":"Case Closed Successfully","brands":["Lavieen Rose"]},{"month":"6","project":"STUM","channel":"Facebook Messenger","operator":"Office","gender":"Female","ageGroup":"25-34","clientTownship":"Shwepyithar","businessTownship":"Shwepyithar","category":"Legal Advice","urgency":"High","status":"Resolved","final":"Case Closed Successfully","brands":["Next"]},{"month":"6","project":"STUM","channel":"Facebook Messenger","operator":"Office","gender":"Male","ageGroup":"35-49","clientTownship":"Shwepyithar","businessTownship":"Shwepyithar","category":"Emergency","urgency":"Medium","status":"Resolved","final":"Case Closed Successfully","brands":["Defacto"]},{"month":"6","project":"STUM","channel":"Walk-in","operator":"Office","gender":"Male","ageGroup":"25-34","clientTownship":"Insein","businessTownship":"Insein","category":"Emergency","urgency":"Medium","status":"Resolved","final":"Case Closed Successfully","brands":["LC Waikiki","Mavi","X Shetter"]},{"month":"6","project":"STUM","channel":"Phone Call","operator":"Office","gender":"Male","ageGroup":"25-34","clientTownship":"Insein","businessTownship":"Insein","category":"Emergency","urgency":"Medium","status":"Resolved","final":"Case Closed Successfully","brands":["LC Waikiki","Mavi","X Shetter"]},{"month":"6","project":"STUM","channel":"Facebook Messenger","operator":"Office","gender":"Male","ageGroup":"25-34","clientTownship":"Shwepyithar","businessTownship":"Shwepyithar","category":"Emergency","urgency":"High","status":"Resolved","final":"Case Closed Successfully","brands":["FSBN","Sylvie meis"]},{"month":"6","project":"STUM","channel":"Facebook Messenger","operator":"Office","gender":"Male","ageGroup":"25-34","clientTownship":"Shwepyithar","businessTownship":"Shwepyithar","category":"Emergency","urgency":"Medium","status":"Resolved","final":"Case Closed Successfully","brands":["FSBN","Sylvie meis"]},{"month":"6","project":"STUM","channel":"Facebook Messenger","operator":"Office","gender":"Female","ageGroup":"25-34","clientTownship":"Shwepyithar","businessTownship":"Shwepyithar","category":"Emergency","urgency":"Medium","status":"Resolved","final":"Case Closed Successfully","brands":["United ColorsnBetton"]},{"month":"6","project":"STUM","channel":"Phone Call","operator":"Office","gender":"Male","ageGroup":"25-34","clientTownship":"Hlegu","businessTownship":"Shwepyithar","category":"Emergency","urgency":"Medium","status":"Resolved","final":"Case Closed Successfully","brands":[]},{"month":"6","project":"STUM","channel":"Walk-in","operator":"Office","gender":"Female","ageGroup":"20-24","clientTownship":"Shwepyithar","businessTownship":"Shwepyithar","category":"Complaint","urgency":"Medium","status":"Resolved","final":"Case Closed Successfully","brands":["Splash"]},{"month":"6","project":"STUM","channel":"Walk-in","operator":"Office","gender":"Male","ageGroup":"20-24","clientTownship":"Shwepyithar","businessTownship":"Shwepyithar","category":"Complaint","urgency":"Medium","status":"Resolved","final":"Case Closed Successfully","brands":["Splash"]},{"month":"6","project":"STUM","channel":"Walk-in","operator":"Office","gender":"Male","ageGroup":"25-34","clientTownship":"Shwepyithar","businessTownship":"Shwepyithar","category":"Complaint","urgency":"Medium","status":"Resolved","final":"Case Closed Successfully","brands":["Splash"]},{"month":"7","project":"STUM","channel":"Phone Call","operator":"Office","gender":"Female","ageGroup":"20-24","clientTownship":"Hlaingtharya (East)","businessTownship":"Hlaingtharya (East)","category":"Emergency","urgency":"High","status":"Resolved","final":"Case Closed Successfully","brands":["Sinsay","TERRORNOVA"]},{"month":"7","project":"STUM","channel":"Facebook Messenger","operator":"Office","gender":"Female","ageGroup":"25-34","clientTownship":"Insein","businessTownship":"Insein","category":"Emergency","urgency":"High","status":"Resolved","final":"Case Closed Successfully","brands":["Knox Village"]},{"month":"7","project":"STUM","channel":"Facebook Messenger","operator":"Office","gender":"Female","ageGroup":"25-34","clientTownship":"Shwepyithar","businessTownship":"Shwepyithar","category":"Emergency","urgency":"High","status":"Resolved","final":"Case Closed Successfully","brands":[]},{"month":"8","project":"STUM","channel":"Walk-in","operator":"Office","gender":"Male","ageGroup":"50-59","clientTownship":"Taikkyi","businessTownship":"Taikkyi","category":"Legal Advice","urgency":"High","status":"Resolved","final":"Case Closed Successfully","brands":[]},{"month":"8","project":"STUM","channel":"Facebook Messenger","operator":"Office","gender":"Male","ageGroup":"25-34","clientTownship":"Shwepyithar","businessTownship":"—","category":"Emergency","urgency":"Medium","status":"Resolved","final":"Case Closed Successfully","brands":["Defacto"]},{"month":"8","project":"STUM","channel":"Phone Call","operator":"Office","gender":"Male","ageGroup":"25-34","clientTownship":"Hmawbi","businessTownship":"Hmawbi","category":"Emergency","urgency":"High","status":"Resolved","final":"Case Closed Successfully","brands":["IP Brand"]},{"month":"8","project":"STUM","channel":"Facebook Messenger","operator":"Office","gender":"Female","ageGroup":"20-24","clientTownship":"Shwepyithar","businessTownship":"Shwepyithar","category":"Emergency","urgency":"Medium","status":"Resolved","final":"Case Closed Successfully","brands":["Defacto"]},{"month":"8","project":"STUM","channel":"Phone Call","operator":"Office","gender":"Female","ageGroup":"25-34","clientTownship":"Shwepyithar","businessTownship":"Shwepyithar","category":"Emergency","urgency":"High","status":"Resolved","final":"Case Closed Successfully","brands":[]},{"month":"8","project":"STUM","channel":"Facebook Messenger","operator":"Office","gender":"Male","ageGroup":"25-34","clientTownship":"Shwepyithar","businessTownship":"Shwepyithar","category":"Emergency","urgency":"High","status":"Resolved","final":"Case Closed Successfully","brands":[]},{"month":"8","project":"STUM","channel":"Walk-in","operator":"Office","gender":"Female","ageGroup":"60+","clientTownship":"Shwepyithar","businessTownship":"Shwepyithar","category":"Legal Advice","urgency":"High","status":"Resolved","final":"Dropped/No Response","brands":[]},{"month":"9","project":"STUM","channel":"Facebook Messenger","operator":"Office","gender":"Female","ageGroup":"25-34","clientTownship":"Other","businessTownship":"Other","category":"Inquiry","urgency":"High","status":"Resolved","final":"Case Closed Successfully","brands":[]},{"month":"9","project":"STUM","channel":"Facebook Messenger","operator":"Office","gender":"Male","ageGroup":"25-34","clientTownship":"Other","businessTownship":"Other","category":"Counseling","urgency":"Low","status":"Resolved","final":"Case Closed Successfully","brands":[]},{"month":"9","project":"STUM","channel":"Phone Call","operator":"Office","gender":"Female","ageGroup":"25-34","clientTownship":"Other","businessTownship":"Other","category":"Emergency","urgency":"High","status":"Resolved","final":"Case Closed Successfully","brands":["Guess","S-Oliver"]},{"month":"9","project":"STUM","channel":"Walk-in","operator":"Office","gender":"Female","ageGroup":"25-34","clientTownship":"Insein","businessTownship":"Insein","category":"Legal Advice","urgency":"Medium","status":"Resolved","final":"Case Closed Successfully","brands":["Mackage","Canada"]},{"month":"9","project":"STUM","channel":"Walk-in","operator":"Office","gender":"Female","ageGroup":"25-34","clientTownship":"Hlaingtharya (West)","businessTownship":"Hlaingtharya (West)","category":"Legal Advice","urgency":"High","status":"Resolved","final":"Case Closed Successfully","brands":["Wi ဖိုင်တွင်သုံးသည့် လျှပ်စစ်ပစ္စည်း"]},{"month":"9","project":"STUM","channel":"Facebook Messenger","operator":"Office","gender":"Female","ageGroup":"25-34","clientTownship":"Shwepyithar","businessTownship":"Shwepyithar","category":"Emergency","urgency":"Medium","status":"Resolved","final":"Case Closed Successfully","brands":["LCW"]},{"month":"9","project":"STUM","channel":"Facebook Messenger","operator":"Office","gender":"Female","ageGroup":"20-24","clientTownship":"Other","businessTownship":"Other","category":"Inquiry","urgency":"Medium","status":"Resolved","final":"Case Closed Successfully","brands":[]},{"month":"9","project":"NRM-P2","channel":"Walk-in","operator":"Office","gender":"Female","ageGroup":"25-34","clientTownship":"Shwepyithar","businessTownship":"Shwepyithar","category":"Legal Advice","urgency":"High","status":"Resolved","final":"Case Closed Successfully","brands":[]},{"month":"9","project":"NRM-P2","channel":"Facebook Messenger","operator":"Office","gender":"Female","ageGroup":"25-34","clientTownship":"Other","businessTownship":"Other","category":"Inquiry","urgency":"Medium","status":"Resolved","final":"Case Closed Successfully","brands":[]},{"month":"9","project":"NRM-P2","channel":"Facebook Messenger","operator":"Office","gender":"Female","ageGroup":"25-34","clientTownship":"Other","businessTownship":"Other","category":"Counseling","urgency":"Medium","status":"Resolved","final":"Referred to Specialist/Dept","brands":[]},{"month":"9","project":"NRM-P2","channel":"Walk-in","operator":"Office","gender":"Female","ageGroup":"25-34","clientTownship":"Dagon Myothit (South)","businessTownship":"Dagon Myothit (South)","category":"Legal Advice","urgency":"Medium","status":"Resolved","final":"Case Closed Successfully","brands":["ဆောက်လုပ်ရေး"]},{"month":"10","project":"NRM-P2","channel":"Walk-in","operator":"Office","gender":"Female","ageGroup":"35-49","clientTownship":"Shwepyithar","businessTownship":"Shwepyithar","category":"Legal Advice","urgency":"Medium","status":"Resolved","final":"Case Closed Successfully","brands":["TOPVALU","TIGORA","TERRANOVA","MACRON"]},{"month":"10","project":"NRM-P2","channel":"Walk-in","operator":"Office","gender":"Male","ageGroup":"50-59","clientTownship":"Thaketa","businessTownship":"Thaketa","category":"Legal Advice","urgency":"Medium","status":"Resolved","final":"Case Closed Successfully","brands":[]},{"month":"10","project":"NRM-P2","channel":"Phone Call","operator":"Office","gender":"Female","ageGroup":"35-49","clientTownship":"Shwepyithar","businessTownship":"Shwepyithar","category":"Emergency","urgency":"High","status":"Resolved","final":"Case Closed Successfully","brands":["Best Seller"]},{"month":"10","project":"NRM-P2","channel":"Walk-in","operator":"Office","gender":"Male","ageGroup":"20-24","clientTownship":"Shwepyithar","businessTownship":"Shwepyithar","category":"Legal Advice","urgency":"Medium","status":"Resolved","final":"Case Closed Successfully","brands":["Bodyfire"]},{"month":"10","project":"NRM-P2","channel":"Walk-in","operator":"Office","gender":"Female","ageGroup":"25-34","clientTownship":"Shwepyithar","businessTownship":"Shwepyithar","category":"Legal Advice","urgency":"Low","status":"Resolved","final":"Case Closed Successfully","brands":[]},{"month":"11","project":"NRM-P2","channel":"Viber","operator":"Office","gender":"Female","ageGroup":"20-24","clientTownship":"Shwepyithar","businessTownship":"Shwepyithar","category":"Emergency","urgency":"High","status":"Resolved","final":"Case Closed Successfully","brands":["NEO ENGINEER GEAR"]},{"month":"11","project":"NRM-P2","channel":"Phone Call","operator":"Office","gender":"Male","ageGroup":"35-49","clientTownship":"Shwepyithar","businessTownship":"Shwepyithar","category":"Legal Advice","urgency":"Medium","status":"Resolved","final":"Case Closed Successfully","brands":["La Vien Rose"]},{"month":"11","project":"NRM-P2","channel":"Phone Call","operator":"Office","gender":"Male","ageGroup":"25-34","clientTownship":"Insein","businessTownship":"Insein","category":"Emergency","urgency":"High","status":"Resolved","final":"Case Closed Successfully","brands":["SMOG"]},{"month":"11","project":"NRM-P2","channel":"Walk-in","operator":"Office","gender":"Male","ageGroup":"25-34","clientTownship":"Shwepyithar","businessTownship":"Shwepyithar","category":"Legal Advice","urgency":"High","status":"Resolved","final":"Case Closed Successfully","brands":["Dunlop","Mediheat","Reserved"]},{"month":"11","project":"NRM-P2","channel":"Phone Call","operator":"Office","gender":"Female","ageGroup":"25-34","clientTownship":"Shwepyithar","businessTownship":"Shwepyithar","category":"Legal Advice","urgency":"Low","status":"Resolved","final":"Case Closed Successfully","brands":[]},{"month":"11","project":"NRM-P2","channel":"Walk-in","operator":"Office","gender":"Male","ageGroup":"25-34","clientTownship":"Shwepyithar","businessTownship":"Shwepyithar","category":"Legal Advice","urgency":"Medium","status":"Resolved","final":"Case Closed Successfully","brands":["Dunlop","Mediheat","Reserved"]},{"month":"11","project":"NRM-P2","channel":"Facebook Messenger","operator":"FB Page","gender":"Female","ageGroup":"25-34","clientTownship":"Shwepyithar","businessTownship":"Shwepyithar","category":"Complaint","urgency":"Medium","status":"Resolved","final":"Information/Advice Provided","brands":["LCW"]},{"month":"11","project":"NRM-P2","channel":"Phone Call","operator":"Office","gender":"Male","ageGroup":"20-24","clientTownship":"Hlaingtharya (West)","businessTownship":"Hlaingtharya (West)","category":"Emergency","urgency":"High","status":"Resolved","final":"Case Closed Successfully","brands":["Mackage","Canada"]},{"month":"11","project":"NRM-P2","channel":"Facebook Messenger","operator":"FB Page","gender":"Female","ageGroup":"25-34","clientTownship":"Shwepyithar","businessTownship":"Other","category":"Legal Advice","urgency":"High","status":"Resolved","final":"Dropped/No Response","brands":[]},{"month":"11","project":"NRM-P2","channel":"Facebook Messenger","operator":"FB Page","gender":"Female","ageGroup":"25-34","clientTownship":"Shwepyithar","businessTownship":"Shwepyithar","category":"Complaint","urgency":"High","status":"Resolved","final":"Case Closed Successfully","brands":["GeMO","NEO Engineer Gear"]}];
+var PALETTE = ['--c1','--c2','--c3','--c4','--c5','--c6','--c7','--c8','--c9','--c10','--c11','--c12'];
+var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov'];
+var MONTH_MY = ['ဇန်','ဖေ','မတ်','ဧပြီ','မေ','ဇွန်','ဇူလိုင်','ဩဂုတ်','စက်','အောက်','နို'];
+var CATEGORIES = ['Emergency','Legal Advice','Complaint','Inquiry','Counseling'];
+var URGENCIES = ['High','Medium','Low'];
+var AGE_ORDER = ['15-19','20-24','25-34','35-49','50-59','60+'];
+var SELECTS = [
+ {key:'month', label:'လ (Month)', fmt:function(v){return MONTHS[+v-1]+' 2026';}, order:function(a,b){return +a-+b;}},
+ {key:'project', label:'Project'},
+ {key:'channel', label:'ဆက်သွယ်သည့်လမ်းကြောင်း (Channel)', extra:['QR Form']},
+ {key:'clientTownship', label:'အလုပ်သမား မြို့နယ် (Client Township)'},
+ {key:'businessTownship', label:'လုပ်ငန်း မြို့နယ် (Business Township)'},
+ {key:'status', label:'အခြေအနေ (Status)'},
+ {key:'final', label:'နောက်ဆုံးရလဒ် (Final Result)'},
+ {key:'gender', label:'ကျား/မ (Gender)'},
+ {key:'ageGroup', label:'အသက်အုပ်စု (Age Group)', order:function(a,b){return AGE_ORDER.indexOf(a)-AGE_ORDER.indexOf(b);}},
+ {key:'operator', label:'Operator'}
+];
+var state = {category:'', urgency:''};
+SELECTS.forEach(function(s){ state[s.key]=''; });
+var expanded = {};
+
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function pct(n,d){ return d? (Math.round(n/d*1000)/10).toFixed(1) : '0.0'; }
+function matches(r, except){
+  for(var k in state){ if(k===except) continue; if(state[k] && r[k]!==state[k]) return false; }
+  return true;
+}
+function filtered(except){ return RECORDS.filter(function(r){return matches(r,except);}); }
+function countBy(recs, key){
+  var m={}; recs.forEach(function(r){ m[r[key]]=(m[r[key]]||0)+1; }); return m;
+}
+function sortedEntries(map){
+  var e=Object.keys(map).map(function(k){return [k,map[k]];});
+  e.sort(function(a,b){ return b[1]-a[1] || String(a[0]).localeCompare(String(b[0])); });
+  return e;
+}
+
+function renderChips(elId, key, values){
+  var el=document.getElementById(elId);
+  el.querySelectorAll('.chip').forEach(function(c){c.remove();});
+  var counts=countBy(filtered(key),key);
+  var total=filtered(key).length;
+  var all=document.createElement('button');
+  all.className='chip'; all.setAttribute('aria-pressed', state[key]===''?'true':'false');
+  all.innerHTML='အားလုံး <span class="n">('+total+')</span>';
+  all.onclick=function(){ state[key]=''; render(); };
+  el.appendChild(all);
+  values.forEach(function(v){
+    var b=document.createElement('button');
+    b.className='chip'; b.setAttribute('aria-pressed', state[key]===v?'true':'false');
+    b.innerHTML=esc(v)+' <span class="n">('+(counts[v]||0)+')</span>';
+    b.onclick=function(){ state[key]=(state[key]===v?'':v); render(); };
+    el.appendChild(b);
+  });
+}
+
+function renderSelects(){
+  var grid=document.getElementById('selGrid');
+  grid.innerHTML='';
+  SELECTS.forEach(function(s){
+    var counts=countBy(filtered(s.key),s.key);
+    var vals=Object.keys(counts);
+    (s.extra||[]).forEach(function(v){ if(vals.indexOf(v)<0) vals.push(v); });
+    if(state[s.key] && vals.indexOf(state[s.key])<0) vals.push(state[s.key]);
+    vals.sort(s.order || function(a,b){return (counts[b]||0)-(counts[a]||0)||a.localeCompare(b);});
+    var lab=document.createElement('label');
+    lab.textContent=s.label;
+    var sel=document.createElement('select');
+    sel.setAttribute('aria-label',s.label);
+    var total=filtered(s.key).length;
+    var o0=document.createElement('option'); o0.value=''; o0.textContent='အားလုံး ('+total+')'; sel.appendChild(o0);
+    vals.forEach(function(v){
+      var o=document.createElement('option'); o.value=v;
+      o.textContent=(s.fmt?s.fmt(v):v)+' ('+(counts[v]||0)+')';
+      sel.appendChild(o);
+    });
+    sel.value=state[s.key];
+    sel.onchange=function(){ state[s.key]=sel.value; render(); };
+    lab.appendChild(sel);
+    grid.appendChild(lab);
+  });
+}
+
+function renderActive(){
+  var bar=document.getElementById('activeBar');
+  var tags=[];
+  if(state.category) tags.push('အမျိုးအစား: '+state.category);
+  if(state.urgency) tags.push('အရေးပေါ်: '+state.urgency);
+  SELECTS.forEach(function(s){
+    if(state[s.key]) tags.push(s.label.split(' (')[0]+': '+(s.fmt?s.fmt(state[s.key]):state[s.key]));
+  });
+  if(!tags.length){ bar.hidden=true; bar.innerHTML=''; return; }
+  bar.hidden=false;
+  bar.innerHTML='<span style="font-weight:700">ရွေးထားသည်:</span>'+tags.map(function(t){return '<span class="tag">'+esc(t)+'</span>';}).join('')+
+    '<button class="clearbtn" id="clearAll">အားလုံး ရှင်းရန် ✕</button>';
+  document.getElementById('clearAll').onclick=function(){
+    for(var k in state) state[k]=''; render();
+  };
+}
+
+function renderTiles(recs){
+  var total=recs.length;
+  var resolved=recs.filter(function(r){return r.status==='Resolved';}).length;
+  var inprog=recs.filter(function(r){return r.status==='In Progress';}).length;
+  var pending=recs.filter(function(r){return r.status==='Pending';}).length;
+  var eh=recs.filter(function(r){return r.category==='Emergency'&&r.urgency==='High';}).length;
+  var female=recs.filter(function(r){return r.gender==='Female';}).length;
+  var tiles=[
+    ['စုစုပေါင်း ဆက်သွယ်မှု', total, 'Total contacts'],
+    ['ဖြေရှင်းပြီး (Resolved)', resolved, 'In Progress '+inprog+' · Pending '+pending],
+    ['Emergency + High', eh, total?('စုစုပေါင်း၏ '+pct(eh,total)+'%'):'—'],
+    ['အမျိုးသမီး (Female)', female, total?(pct(female,total)+'%'):'—']
+  ];
+  document.getElementById('tiles').innerHTML=tiles.map(function(t){
+    return '<div class="tile"><div class="tlabel">'+esc(t[0])+'</div><div class="tval">'+t[1]+'</div><div class="tsub">'+esc(t[2])+'</div></div>';
+  }).join('');
+  document.getElementById('heroTotal').textContent=total;
+}
+
+function renderMonths(recs){
+  var counts=countBy(recs,'month');
+  var max=1; for(var i=1;i<=11;i++) max=Math.max(max,counts[String(i)]||0);
+  var html='';
+  for(var i=1;i<=11;i++){
+    var n=counts[String(i)]||0;
+    var h=Math.max(2,Math.round(n/max*100));
+    html+='<div class="mcol"><span class="mval">'+n+'</span><div class="mbar" style="height:'+h+'%;background:var('+PALETTE[(i-1)%12]+')"></div><span class="mlab">'+MONTH_MY[i-1]+'</span></div>';
+  }
+  document.getElementById('monthChart').innerHTML=html;
+}
+
+function barList(id, entries, denom, topN){
+  var showAll=expanded[id];
+  var shown=entries, rem=null;
+  if(topN && entries.length>topN && !showAll){
+    shown=entries.slice(0,topN);
+    var rest=entries.slice(topN);
+    rem=['အခြား ('+rest.length+' ခု)', rest.reduce(function(a,e){return a+e[1];},0)];
+  }
+  var max=entries.length?entries[0][1]:1;
+  var html=shown.map(function(e,i){
+    return '<div class="barrow"><span class="blabel">'+esc(e[0])+'</span>'+
+      '<span class="track"><span class="fill" style="display:block;width:'+Math.max(2,Math.round(e[1]/max*100))+'%;background:var('+PALETTE[i%12]+')"></span></span>'+
+      '<span class="bval">'+e[1]+' <span class="pct">('+pct(e[1],denom)+'%)</span></span></div>';
+  }).join('');
+  if(rem){
+    html+='<div class="barrow"><span class="blabel">'+esc(rem[0])+'</span>'+
+      '<span class="track"><span class="fill" style="display:block;width:'+Math.max(2,Math.round(rem[1]/max*100))+'%;background:var(--rem)"></span></span>'+
+      '<span class="bval">'+rem[1]+' <span class="pct">('+pct(rem[1],denom)+'%)</span></span></div>';
+    html+='<button class="expandbtn" data-expand="'+id+'">အားလုံး ပြရန် ▾</button>';
+  } else if(topN && entries.length>topN && showAll){
+    html+='<button class="expandbtn" data-expand="'+id+'">ချုံ့ရန် ▴</button>';
+  }
+  return html;
+}
+
+function chartCard(id,title,sub,body){
+  return '<section class="card"><h2>'+esc(title)+'</h2>'+(sub?'<p class="sub">'+esc(sub)+'</p>':'<div style="height:.4rem"></div>')+body+'</section>';
+}
+
+function renderCharts(recs){
+  var total=recs.length;
+  var cards=[];
+  var chan=countBy(recs,'channel'); if(!chan['QR Form']) chan['QR Form']=0;
+  cards.push(chartCard('channel','ဆက်သွယ်သည့်လမ်းကြောင်း (Channel)','',barList('channel',sortedEntries(chan),total,0)));
+  cards.push(chartCard('category','အမျိုးအစား (Category)','',barList('category',sortedEntries(countBy(recs,'category')),total,0)));
+  cards.push(chartCard('urgency','အရေးပေါ်အဆင့် (Urgency)','',barList('urgency',sortedEntries(countBy(recs,'urgency')),total,0)));
+  cards.push(chartCard('project','Project','',barList('project',sortedEntries(countBy(recs,'project')),total,0)));
+  cards.push(chartCard('clientTownship','အလုပ်သမား မြို့နယ် (Client Township)','',barList('clientTownship',sortedEntries(countBy(recs,'clientTownship')),total,8)));
+  cards.push(chartCard('businessTownship','လုပ်ငန်း မြို့နယ် (Business Township)','',barList('businessTownship',sortedEntries(countBy(recs,'businessTownship')),total,8)));
+  cards.push(chartCard('final','နောက်ဆုံးရလဒ် (Final Result)','အခြေအနေ (Status): '+sortedEntries(countBy(recs,'status')).map(function(e){return e[0]+' '+e[1];}).join(' · '),barList('final',sortedEntries(countBy(recs,'final')),total,0)));
+  var g=countBy(recs,'gender'), f=g['Female']||0, m=g['Male']||0, other=total-f-m;
+  var stack='<div class="stack">'+
+    (f?'<div style="width:'+(f/total*100)+'%;background:var(--c4)">'+f+'</div>':'')+
+    (m?'<div style="width:'+(m/total*100)+'%;background:var(--c1)">'+m+'</div>':'')+
+    (other?'<div style="width:'+(other/total*100)+'%;background:var(--rem)">'+other+'</div>':'')+'</div>'+
+    '<div class="legend"><span><span class="dot" style="background:var(--c4)"></span>အမျိုးသမီး '+f+' ('+pct(f,total)+'%)</span>'+
+    '<span><span class="dot" style="background:var(--c1)"></span>အမျိုးသား '+m+' ('+pct(m,total)+'%)</span>'+
+    (other?'<span><span class="dot" style="background:var(--rem)"></span>အခြား '+other+'</span>':'')+'</div>';
+  cards.push(chartCard('gender','ကျား/မ (Gender)','',stack));
+  var ageMap=countBy(recs,'ageGroup');
+  var ageEntries=AGE_ORDER.filter(function(a){return ageMap[a];}).map(function(a){return [a,ageMap[a]];});
+  ageEntries.sort(function(a,b){return b[1]-a[1];});
+  cards.push(chartCard('ageGroup','အသက်အုပ်စု (Age Group)','',barList('ageGroup',ageEntries,total,0)));
+  cards.push(chartCard('operator','Operator','',barList('operator',sortedEntries(countBy(recs,'operator')),total,0)));
+  var bm={}; recs.forEach(function(r){ r.brands.forEach(function(b){ bm[b]=(bm[b]||0)+1; }); });
+  var mentions=Object.keys(bm).reduce(function(a,k){return a+bm[k];},0);
+  cards.push(chartCard('brands','အများဆုံး Brand များ (Top Brands)',
+    'Brand ဖော်ပြချက် '+mentions+' ကြိမ် · Brand '+Object.keys(bm).length+' မျိုး · record တစ်ခုတွင် brand အများအပြား ပါနိုင်ပါသည်',
+    barList('brands',sortedEntries(bm),mentions,10)));
+  document.getElementById('chartGrid').innerHTML=cards.join('');
+  document.querySelectorAll('[data-expand]').forEach(function(b){
+    b.onclick=function(){ expanded[b.getAttribute('data-expand')]=!expanded[b.getAttribute('data-expand')]; render(); };
+  });
+}
+
+function renderQR(){
+  var cells=[['လက်ခံရရှိသည် (Received)','0'],['စောင့်ဆိုင်းနေသည် (Pending)','0'],
+    ['အတည်ပြုပြီး (Approved)','0'],['ပယ်ချပြီး (Rejected)','0'],
+    ['အတည်ပြုနှုန်း (Approval rate)','—'],['QR အချိုး (QR share)','0%']];
+  document.getElementById('qrGrid').innerHTML=cells.map(function(c){
+    return '<div class="qrcell"><div class="ql">'+esc(c[0])+'</div><div class="qv">'+c[1]+'</div></div>';
+  }).join('');
+}
+
+function render(){
+  renderChips('catChips','category',CATEGORIES);
+  renderChips('urgChips','urgency',URGENCIES);
+  renderSelects();
+  renderActive();
+  var recs=filtered(null);
+  renderTiles(recs);
+  var empty=recs.length===0;
+  document.getElementById('emptyCard').hidden=!empty;
+  document.getElementById('charts').hidden=empty;
+  if(!empty){ renderMonths(recs); renderCharts(recs); }
+}
+
+document.getElementById('moreBtn').onclick=function(){
+  var g=document.getElementById('selGrid');
+  var open=g.hidden;
+  g.hidden=!open;
+  this.setAttribute('aria-expanded',open?'true':'false');
+  this.textContent=open?'နောက်ထပ် filter များ ▴':'နောက်ထပ် filter များ ▾';
+};
+renderQR();
+render();
+</script>
+</body>
+</html>
